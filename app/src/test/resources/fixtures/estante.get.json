@@ -1,0 +1,25 @@
+{
+  "nome": "Clássicos brasileiros",
+  "indice": 1,
+  "fixado": false,
+  "descricao": "",
+  "corBorda": "rgba(84,57,136,1)",
+  "visibilidade": "publico",
+  "maratonaId": null,
+  "updatedAt": "2026-12-16T15:10:00.000Z",
+  "self": true,
+  "totalLidos": 3,
+  "totalLivros": 8,
+  "ordenacao": "preservar",
+  "id": "c19ca921cc8d0daa313a84957",
+  "user": {
+    "nomePublico": "Helena Duarte",
+    "imagem": "",
+    "link": "",
+    "pronome": "",
+    "assinante": false,
+    "handle": "helenaduarte",
+    "perfilId": "c5cf690a3e7d2860c1f07fba2",
+    "banner": ""
+  }
+}

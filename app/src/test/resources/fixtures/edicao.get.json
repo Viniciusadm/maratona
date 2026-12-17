@@ -1,0 +1,49 @@
+{
+  "asin": null,
+  "capa": "https://edicoes.s3.sa-east-1.amazonaws.com/c85d06a6c15489ba385bbdb7d/capa.png",
+  "formato": "fisico",
+  "goodreadsId": null,
+  "id": "c85d06a6c15489ba385bbdb7d",
+  "originalId": "c7f583d1cfc04f917fd1eca04",
+  "idioma": "Português",
+  "pais": "BR",
+  "autor": "Machado de Assis",
+  "isbn10": null,
+  "isbn13": null,
+  "especialId": null,
+  "situacao": "refinado",
+  "publicoAlvo": "",
+  "numeroPaginas": 256,
+  "tempoDuracao": null,
+  "publicadoAt": "2020-01-01T00:00:00.000Z",
+  "sinopse": "Bento Santiago, já velho, reconstrói a própria vida para entender quando deixou de confiar em Capitu. O que sobra é um narrador brilhante, ciumento e pouco confiável, e uma dúvida que atravessa o livro inteiro.",
+  "aviso": "",
+  "titulo": "Dom Casmurro",
+  "subtitulo": "",
+  "destaque": "",
+  "serie": "",
+  "volume": null,
+  "editoras": [
+    {
+      "id": "c2f3d76f069e8891906e18756",
+      "nome": "Editora Exemplo",
+      "tipo": "Editora"
+    }
+  ],
+  "autores": [
+    {
+      "id": "c49fc46938ca4cbef646ef813",
+      "nome": "Machado de Assis",
+      "funcao": "Autoria"
+    }
+  ],
+  "categorias": [],
+  "classificacoes": [
+    {
+      "id": "c60865716db30a3fbe6a52e7f",
+      "codigo": "FC",
+      "titulo": "Clássicos"
+    }
+  ],
+  "classificacaoId": "c60865716db30a3fbe6a52e7f"
+}

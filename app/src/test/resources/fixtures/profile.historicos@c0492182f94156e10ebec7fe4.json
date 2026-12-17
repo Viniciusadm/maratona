@@ -1,0 +1,76 @@
+{
+  "count": 1,
+  "hasPrevious": false,
+  "hasNext": false,
+  "results": [
+    {
+      "self": false,
+      "comentario": "O capítulo do penteado é perfeito.",
+      "emocoesId": [
+        21
+      ],
+      "registradoAt": "2026-12-16T11:30:00.000Z",
+      "lidas": 140,
+      "numPaginas": 256,
+      "tempoDuracao": 0,
+      "modoLeitura": 0,
+      "tipo": "atualizacao",
+      "completo": false,
+      "id": "c410070b90aafe818b32f4de8",
+      "visibilidade": "publico",
+      "edicaoId": "c85d06a6c15489ba385bbdb7d",
+      "avaliacao": null,
+      "gifId": "",
+      "userDesafio": {
+        "id": "c0492182f94156e10ebec7fe4",
+        "completo": false,
+        "lidas": 140,
+        "numPaginas": 256,
+        "tempoDuracao": 0,
+        "modoLeitura": 0,
+        "indice": 0,
+        "avaliacaoTipo": null,
+        "avaliacaoComentario": "",
+        "avaliadoAt": null,
+        "updatedAt": "2026-12-16T15:10:00.000Z",
+        "historicoAt": "2026-12-16T15:10:00.000Z",
+        "userEquipeId": "cc55c2b04c0431d5abca90706",
+        "userEstanteId": null,
+        "desafioId": "c03482cd7b2dd8325f331e223",
+        "edicaoId": "c85d06a6c15489ba385bbdb7d",
+        "desafio": {
+          "id": "c03482cd7b2dd8325f331e223",
+          "categoria": "",
+          "tipo": "leitura",
+          "descricao": "",
+          "maratonaId": "ce73f8190db4356dc3606bd0d"
+        },
+        "edicao": {
+          "id": "c85d06a6c15489ba385bbdb7d",
+          "autor": "Machado de Assis",
+          "serie": "",
+          "destaque": "",
+          "formato": "fisico",
+          "idioma": "Português",
+          "pais": "BR",
+          "volume": null,
+          "numeroPaginas": 256,
+          "tempoDuracao": null,
+          "asin": null,
+          "isbn10": null,
+          "isbn13": null,
+          "publicadoAt": "2020-01-01T00:00:00.000Z",
+          "classificacaoId": "c60865716db30a3fbe6a52e7f",
+          "capa": "https://edicoes.s3.sa-east-1.amazonaws.com/c85d06a6c15489ba385bbdb7d/capa.png",
+          "titulo": "Dom Casmurro",
+          "originalId": "c7f583d1cfc04f917fd1eca04"
+        },
+        "visibilidade": "publico",
+        "self": false
+      },
+      "userDesafioId": "c0492182f94156e10ebec7fe4",
+      "atividadeId": null,
+      "pronome": ""
+    }
+  ]
+}

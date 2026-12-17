@@ -1,0 +1,145 @@
+{
+  "count": 3,
+  "hasPrevious": false,
+  "hasNext": false,
+  "results": [
+    {
+      "identificador": "clube-do-domingo",
+      "diaFim": "2027-01-30T00:00:00.000Z",
+      "diaInicio": "2026-12-01T00:00:00.000Z",
+      "diaDiscussao": "2027-01-30T00:00:00.000Z",
+      "titulo": "Clube do Domingo",
+      "possuiSenha": false,
+      "descricao": "Um capítulo por dia e conversa no último domingo do mês.",
+      "situacao": "ativa",
+      "responsavel": {
+        "nomePublico": "Rafael Nogueira",
+        "imagem": "",
+        "link": "",
+        "pronome": "",
+        "assinante": false,
+        "handle": "rafanogueira",
+        "perfilId": "c8d9a2aab5bb75ddb6cfd2913",
+        "banner": ""
+      },
+      "desafio": {
+        "maratonaDesafioId": "c5c9af20ceacc77e2a071934d",
+        "edicao": {
+          "id": "c85d06a6c15489ba385bbdb7d",
+          "autor": "Machado de Assis",
+          "serie": "",
+          "destaque": "",
+          "formato": "fisico",
+          "idioma": "Português",
+          "pais": "BR",
+          "volume": null,
+          "numeroPaginas": 256,
+          "tempoDuracao": null,
+          "asin": null,
+          "isbn10": null,
+          "isbn13": null,
+          "publicadoAt": "2020-01-01T00:00:00.000Z",
+          "classificacaoId": "c60865716db30a3fbe6a52e7f",
+          "capa": "https://edicoes.s3.sa-east-1.amazonaws.com/c85d06a6c15489ba385bbdb7d/capa.png",
+          "titulo": "Dom Casmurro",
+          "originalId": "c7f583d1cfc04f917fd1eca04"
+        },
+        "edicaoId": "c85d06a6c15489ba385bbdb7d"
+      },
+      "numParticipantes": 4,
+      "participando": false
+    },
+    {
+      "identificador": "lendo-o-cortico",
+      "diaFim": "2027-01-30T00:00:00.000Z",
+      "diaInicio": "2026-12-01T00:00:00.000Z",
+      "diaDiscussao": "2027-01-30T00:00:00.000Z",
+      "titulo": "Lendo O Cortiço",
+      "possuiSenha": false,
+      "descricao": "Um capítulo por dia e conversa no último domingo do mês.",
+      "situacao": "ativa",
+      "responsavel": {
+        "nomePublico": "Nina Valente",
+        "imagem": "",
+        "link": "",
+        "pronome": "",
+        "assinante": false,
+        "handle": "ninavalente",
+        "perfilId": "c7306c54847fc8f2fa719e0e1",
+        "banner": ""
+      },
+      "desafio": {
+        "maratonaDesafioId": "c3b6c58e5cab9e6c439e3cb68",
+        "edicao": {
+          "id": "cf7996ab1c559e7a27c85d244",
+          "autor": "Aluísio Azevedo",
+          "serie": "",
+          "destaque": "",
+          "formato": "fisico",
+          "idioma": "Português",
+          "pais": "BR",
+          "volume": null,
+          "numeroPaginas": 304,
+          "tempoDuracao": null,
+          "asin": null,
+          "isbn10": null,
+          "isbn13": null,
+          "publicadoAt": "2020-01-01T00:00:00.000Z",
+          "classificacaoId": "c60865716db30a3fbe6a52e7f",
+          "capa": "https://edicoes.s3.sa-east-1.amazonaws.com/cf7996ab1c559e7a27c85d244/capa.png",
+          "titulo": "O Cortiço",
+          "originalId": "c092c45debd700f15d8797cfc"
+        },
+        "edicaoId": "cf7996ab1c559e7a27c85d244"
+      },
+      "numParticipantes": 18,
+      "participando": false
+    },
+    {
+      "identificador": "vozes-da-republica",
+      "diaFim": "2027-01-30T00:00:00.000Z",
+      "diaInicio": "2026-12-01T00:00:00.000Z",
+      "diaDiscussao": "2027-01-30T00:00:00.000Z",
+      "titulo": "Vozes da Primeira República",
+      "possuiSenha": false,
+      "descricao": "Um capítulo por dia e conversa no último domingo do mês.",
+      "situacao": "ativa",
+      "responsavel": {
+        "nomePublico": "Beatriz Lemos",
+        "imagem": "",
+        "link": "",
+        "pronome": "",
+        "assinante": false,
+        "handle": "bialemos",
+        "perfilId": "c56db4738d6043efe266bb731",
+        "banner": ""
+      },
+      "desafio": {
+        "maratonaDesafioId": "c3509d8a186fbc3c04c619368",
+        "edicao": {
+          "id": "c179e0e133f55089613c01bd4",
+          "autor": "Lima Barreto",
+          "serie": "",
+          "destaque": "",
+          "formato": "fisico",
+          "idioma": "Português",
+          "pais": "BR",
+          "volume": null,
+          "numeroPaginas": 288,
+          "tempoDuracao": null,
+          "asin": null,
+          "isbn10": null,
+          "isbn13": null,
+          "publicadoAt": "2020-01-01T00:00:00.000Z",
+          "classificacaoId": "c60865716db30a3fbe6a52e7f",
+          "capa": "https://edicoes.s3.sa-east-1.amazonaws.com/c179e0e133f55089613c01bd4/capa.png",
+          "titulo": "Triste Fim de Policarpo Quaresma",
+          "originalId": "c4c2b8005d2fb49f5760ccfa0"
+        },
+        "edicaoId": "c179e0e133f55089613c01bd4"
+      },
+      "numParticipantes": 11,
+      "participando": false
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "total": 3,
+  "results": [
+    {
+      "capa": "https://edicoes.s3.sa-east-1.amazonaws.com/c85d06a6c15489ba385bbdb7d/capa.png",
+      "autor": "Machado de Assis",
+      "formato": "fisico",
+      "categorias": [],
+      "titulo": "Dom Casmurro",
+      "idioma": "Português",
+      "pais": "BR",
+      "autores": [
+        {
+          "autor_nacionalidade": null,
+          "autor_nome": "Machado de Assis",
+          "autor_id": "c310da377070b10f0416f65f9",
+          "autor_funcao": ""
+        }
+      ],
+      "editoras": [
+        {
+          "editora_id": "c2f3d76f069e8891906e18756",
+          "editora_nome": "Editora Exemplo"
+        }
+      ],
+      "edicao_id": "c85d06a6c15489ba385bbdb7d",
+      "paginas": 256,
+      "minutos": null,
+      "publicado_at": "2020-01-01T00:00:00.000Z",
+      "isbn13": null,
+      "asin": null,
+      "isbn10": null,
+      "original_id": "c7f583d1cfc04f917fd1eca04",
+      "serie": null,
+      "publico_alvo": ""
+    },
+    {
+      "capa": "https://edicoes.s3.sa-east-1.amazonaws.com/c7169dbf16e9138d7cce5fa83/capa.png",
+      "autor": "Machado de Assis",
+      "formato": "fisico",
+      "categorias": [],
+      "titulo": "Memórias Póstumas de Brás Cubas",
+      "idioma": "Português",
+      "pais": "BR",
+      "autores": [
+        {
+          "autor_nacionalidade": null,
+          "autor_nome": "Machado de Assis",
+          "autor_id": "c310da377070b10f0416f65f9",
+          "autor_funcao": ""
+        }
+      ],
+      "editoras": [
+        {
+          "editora_id": "c2f3d76f069e8891906e18756",
+          "editora_nome": "Editora Exemplo"
+        }
+      ],
+      "edicao_id": "c7169dbf16e9138d7cce5fa83",
+      "paginas": 368,
+      "minutos": null,
+      "publicado_at": "2020-01-01T00:00:00.000Z",
+      "isbn13": null,
+      "asin": null,
+      "isbn10": null,
+      "original_id": "cd8b857bfac745da29ea48190",
+      "serie": null,
+      "publico_alvo": ""
+    },
+    {
+      "capa": "https://edicoes.s3.sa-east-1.amazonaws.com/c14a518b5c642c40d1d0919d4/capa.png",
+      "autor": "Machado de Assis",
+      "formato": "fisico",
+      "categorias": [],
+      "titulo": "Quincas Borba",
+      "idioma": "Português",
+      "pais": "BR",
+      "autores": [
+        {
+          "autor_nacionalidade": null,
+          "autor_nome": "Machado de Assis",
+          "autor_id": "c310da377070b10f0416f65f9",
+          "autor_funcao": ""
+        }
+      ],
+      "editoras": [
+        {
+          "editora_id": "c2f3d76f069e8891906e18756",
+          "editora_nome": "Editora Exemplo"
+        }
+      ],
+      "edicao_id": "c14a518b5c642c40d1d0919d4",
+      "paginas": 320,
+      "minutos": null,
+      "publicado_at": "2020-01-01T00:00:00.000Z",
+      "isbn13": null,
+      "asin": null,
+      "isbn10": null,
+      "original_id": "c6a47b2b20ab11a634c9c622e",
+      "serie": null,
+      "publico_alvo": ""
+    }
+  ],
+  "error": false
+}

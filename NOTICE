@@ -1,0 +1,12 @@
+Maratona (unofficial Android client)
+
+This project is not affiliated with or endorsed by maratona.app. The Maratona
+name, logo and mascot belong to their owners and are used only to identify the
+service this app connects to.
+
+Fonts in app/src/main/res/font, licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org), obtained from https://github.com/google/fonts:
+
+- Nunito Sans: Copyright 2016 The Nunito Sans Project Authors, https://github.com/Fonthausen/NunitoSans
+- Fraunces: Copyright 2020 The Fraunces Project Authors, https://github.com/undercasetype/Fraunces
+- Quicksand: Copyright 2019 The Quicksand Project Authors, https://github.com/andrew-paglinawan/QuicksandFamily, with Reserved Font Name "Quicksand"

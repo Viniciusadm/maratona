@@ -1,0 +1,56 @@
+{
+  "ovinhos": [
+    {
+      "id": "c95648971c5105eeb2818d3fb",
+      "experiencia": 0,
+      "nivel": 1,
+      "fixado": false,
+      "meta": 52,
+      "atual": 0,
+      "porcentagem": 0,
+      "bichinho": {
+        "nome": "Ovotu",
+        "identificador": "ovo1",
+        "categoria": "inicial"
+      },
+      "selecionado": true
+    },
+    {
+      "id": "c6e641adb7ea4a487cdfffea6",
+      "experiencia": 0,
+      "nivel": 1,
+      "fixado": false,
+      "meta": 52,
+      "atual": 0,
+      "porcentagem": 0,
+      "bichinho": {
+        "nome": "Ovota",
+        "identificador": "ovo3",
+        "categoria": "inicial"
+      },
+      "selecionado": false
+    },
+    {
+      "id": "cd54d2eedec6462ecea854a6a",
+      "experiencia": 0,
+      "nivel": 1,
+      "fixado": false,
+      "meta": 52,
+      "atual": 0,
+      "porcentagem": 0,
+      "bichinho": {
+        "nome": "Ovolê",
+        "identificador": "ovo2",
+        "categoria": "inicial"
+      },
+      "selecionado": false
+    }
+  ],
+  "geral": [],
+  "halloween": [],
+  "natal": [],
+  "junino": [],
+  "regional": [],
+  "oriental": [],
+  "ocidental": []
+}

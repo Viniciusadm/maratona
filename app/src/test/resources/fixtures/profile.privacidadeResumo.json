@@ -1,0 +1,21 @@
+{
+  "totalEstantes": 3,
+  "totalColecoes": 1,
+  "totalHistoricos": 12,
+  "estantesPorVisibilidade": {
+    "publico": 1,
+    "secreto": 0,
+    "mutuo": 0
+  },
+  "colecoesPorVisibilidade": {
+    "publico": 0,
+    "secreto": 0,
+    "mutuo": 0
+  },
+  "historicosPorVisibilidade": {
+    "publico": 0,
+    "secreto": 2,
+    "mutuo": 0
+  },
+  "temDados": true
+}

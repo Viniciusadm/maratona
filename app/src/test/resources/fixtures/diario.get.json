@@ -1,0 +1,35 @@
+{
+  "id": "c2295659a40e9bd21c74e867d",
+  "userId": 1001,
+  "emocaoId": "1",
+  "dia": "2026-12-16T00:00:00.000Z",
+  "comentario": "Li no ônibus e quase perdi o ponto.",
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T12:00:00.000Z",
+  "tarefas": [
+    {
+      "id": "c65d12bbfe36a19e8a12e7da7",
+      "descricao": "Ler 20 páginas de Dom Casmurro",
+      "categoriaId": "cld2j1a6k000qmf08n0tpp72d",
+      "indice": 1,
+      "concluido": true,
+      "progresso": false
+    },
+    {
+      "id": "c77f256c381ffc8e7434847dc",
+      "descricao": "Separar o livro do próximo clube",
+      "categoriaId": "cldu8lg2w0006mm08zjt6qag6",
+      "indice": 2,
+      "concluido": false,
+      "progresso": false
+    },
+    {
+      "id": "cbedada97837eef47bb4c4c57",
+      "descricao": "Caminhar no fim da tarde",
+      "categoriaId": "cldanltrw001cmn08ky3dgv2l",
+      "indice": 3,
+      "concluido": false,
+      "progresso": false
+    }
+  ]
+}

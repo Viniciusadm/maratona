@@ -1,0 +1,68 @@
+[
+  {
+    "vinculados": [],
+    "concluido": false,
+    "categoria": "Clássicos",
+    "categoriaId": "c87b57dec07f5592bd1e52446",
+    "descricao": "Um livro com menos de 200 páginas",
+    "diario": false,
+    "indice": 1,
+    "maratonaDesafioId": "c68765df74f6308a45c002d89",
+    "tipo": "leitura"
+  },
+  {
+    "vinculados": [],
+    "concluido": false,
+    "categoria": "Clássicos",
+    "categoriaId": "c87b57dec07f5592bd1e52446",
+    "descricao": "Um livro escrito por uma mulher no século XIX",
+    "diario": false,
+    "indice": 2,
+    "maratonaDesafioId": "cef9cb4d091aa8cdd62f1a6f7",
+    "tipo": "leitura"
+  },
+  {
+    "vinculados": [],
+    "concluido": false,
+    "categoria": "Clássicos",
+    "categoriaId": "c87b57dec07f5592bd1e52446",
+    "descricao": "Um livro narrado em primeira pessoa",
+    "diario": false,
+    "indice": 3,
+    "maratonaDesafioId": "c3edf9f514fbb0c75aaf0c357",
+    "tipo": "leitura"
+  },
+  {
+    "vinculados": [],
+    "concluido": false,
+    "categoria": "Clássicos",
+    "categoriaId": "c87b57dec07f5592bd1e52446",
+    "descricao": "Um livro que se passa no Rio de Janeiro",
+    "diario": false,
+    "indice": 4,
+    "maratonaDesafioId": "c53e28a150a77f1787bee279a",
+    "tipo": "leitura"
+  },
+  {
+    "vinculados": [],
+    "concluido": false,
+    "categoria": "Desafio extra",
+    "categoriaId": "cd0f80b462c4c5c06aa837f3f",
+    "descricao": "Reler um livro da escola",
+    "diario": false,
+    "indice": 5,
+    "maratonaDesafioId": "c4fc0f959b31310d7e214f19d",
+    "tipo": "leitura"
+  },
+  {
+    "vinculados": [],
+    "concluido": false,
+    "categoria": "Desafio extra",
+    "categoriaId": "cd0f80b462c4c5c06aa837f3f",
+    "descricao": "Um livro que você ganhou",
+    "diario": false,
+    "indice": 6,
+    "maratonaDesafioId": "c1bc39d7703e26dd29adec8c4",
+    "tipo": "leitura"
+  }
+]

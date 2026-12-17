@@ -1,0 +1,15 @@
+{
+  "emocoes": [],
+  "leituras": [
+    {
+      "edicaoId": "c85d06a6c15489ba385bbdb7d",
+      "inicioAt": "2026-12-12T21:20:00.000Z",
+      "fimAt": null,
+      "ultimoAt": "2026-12-16T15:10:00.000Z",
+      "inicioProgresso": 12,
+      "ultimoProgresso": 44,
+      "concluida": false
+    }
+  ],
+  "edicoesMesmaObra": []
+}

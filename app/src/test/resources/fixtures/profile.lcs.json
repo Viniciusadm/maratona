@@ -1,0 +1,102 @@
+{
+  "count": 1,
+  "hasPrevious": false,
+  "hasNext": false,
+  "results": [
+    {
+      "desafio": {
+        "id": "c9e18266c97adca0215321146",
+        "completo": false,
+        "lidas": 112,
+        "numPaginas": 256,
+        "tempoDuracao": 0,
+        "modoLeitura": 0,
+        "indice": 0,
+        "avaliacaoTipo": null,
+        "avaliacaoComentario": "",
+        "avaliadoAt": null,
+        "updatedAt": "2026-12-16T15:10:00.000Z",
+        "historicoAt": "2026-12-16T15:10:00.000Z",
+        "userEquipeId": "ce38e499cd16a8a4d333141ff",
+        "userEstanteId": null,
+        "desafioId": "c03482cd7b2dd8325f331e223",
+        "edicaoId": "c85d06a6c15489ba385bbdb7d",
+        "desafio": {
+          "id": "c03482cd7b2dd8325f331e223",
+          "categoria": "",
+          "tipo": "leitura",
+          "descricao": "",
+          "maratonaId": "ce73f8190db4356dc3606bd0d"
+        },
+        "edicao": {
+          "id": "c85d06a6c15489ba385bbdb7d",
+          "autor": "Machado de Assis",
+          "serie": "",
+          "destaque": "",
+          "formato": "fisico",
+          "idioma": "Português",
+          "pais": "BR",
+          "volume": null,
+          "numeroPaginas": 256,
+          "tempoDuracao": null,
+          "asin": null,
+          "isbn10": null,
+          "isbn13": null,
+          "publicadoAt": "2020-01-01T00:00:00.000Z",
+          "classificacaoId": "c60865716db30a3fbe6a52e7f",
+          "capa": "https://edicoes.s3.sa-east-1.amazonaws.com/c85d06a6c15489ba385bbdb7d/capa.png",
+          "titulo": "Dom Casmurro",
+          "originalId": "c7f583d1cfc04f917fd1eca04"
+        },
+        "visibilidade": "publico",
+        "self": true
+      },
+      "id": "ce38e499cd16a8a4d333141ff",
+      "situacao": "participando",
+      "lc": {
+        "identificador": "clube-do-domingo",
+        "diaFim": "2027-01-10T00:00:00.000Z",
+        "diaInicio": "2026-11-08T00:00:00.000Z",
+        "diaDiscussao": "2027-01-10T00:00:00.000Z",
+        "titulo": "Clube do Domingo",
+        "possuiSenha": false,
+        "descricao": "Um capítulo por dia e conversa no último domingo do mês.",
+        "situacao": "ativa",
+        "responsavel": {
+          "nomePublico": "Rafael Nogueira",
+          "imagem": "",
+          "link": "",
+          "pronome": "",
+          "assinante": false,
+          "handle": "rafanogueira",
+          "perfilId": "c8d9a2aab5bb75ddb6cfd2913",
+          "banner": ""
+        },
+        "desafio": {
+          "edicao": {
+            "id": "c85d06a6c15489ba385bbdb7d",
+            "autor": "Machado de Assis",
+            "serie": "",
+            "destaque": "",
+            "formato": "fisico",
+            "idioma": "Português",
+            "pais": "BR",
+            "volume": null,
+            "numeroPaginas": 256,
+            "tempoDuracao": null,
+            "asin": null,
+            "isbn10": null,
+            "isbn13": null,
+            "publicadoAt": "2020-01-01T00:00:00.000Z",
+            "classificacaoId": "c60865716db30a3fbe6a52e7f",
+            "capa": "https://edicoes.s3.sa-east-1.amazonaws.com/c85d06a6c15489ba385bbdb7d/capa.png",
+            "titulo": "Dom Casmurro",
+            "originalId": "c7f583d1cfc04f917fd1eca04"
+          },
+          "maratonaDesafioId": "c03482cd7b2dd8325f331e223",
+          "edicaoId": "c85d06a6c15489ba385bbdb7d"
+        }
+      }
+    }
+  ]
+}

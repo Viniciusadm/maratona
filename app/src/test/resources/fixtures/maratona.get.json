@@ -1,0 +1,121 @@
+{
+  "self": false,
+  "id": "cbb6f3b2dbd8ed9436b04bd07",
+  "tipo": "maratona",
+  "logoUrl": "https://maratona.s3.sa-east-1.amazonaws.com/uploads/demo/logo.png",
+  "corDestaque": "rgba(76,0,0,1)",
+  "possuiSenha": false,
+  "senhaParticipar": null,
+  "senhaLink": "",
+  "titulo": "Verão dos Clássicos",
+  "descricao": "Seis desafios para atravessar dezembro com a literatura brasileira.",
+  "participando": false,
+  "diaInicio": "2026-12-01T00:00:00.000Z",
+  "diaFim": "2026-12-31T00:00:00.000Z",
+  "identificador": "verao-dos-classicos",
+  "situacao": "ativa",
+  "discussaoLink": null,
+  "possuiDiscussaoLink": true,
+  "redeSocialLink": "",
+  "numDesafios": 6,
+  "estanteId": null,
+  "partipacao": null,
+  "premios": [],
+  "desafios": [
+    {
+      "id": "c68765df74f6308a45c002d89",
+      "categoria": "Clássicos",
+      "equipe": "",
+      "categoriaId": "c87b57dec07f5592bd1e52446",
+      "descricao": "Um livro com menos de 200 páginas",
+      "indice": 1,
+      "tipo": "leitura",
+      "diario": false,
+      "numVinculos": 0
+    },
+    {
+      "id": "cef9cb4d091aa8cdd62f1a6f7",
+      "categoria": "Clássicos",
+      "equipe": "",
+      "categoriaId": "c87b57dec07f5592bd1e52446",
+      "descricao": "Um livro escrito por uma mulher no século XIX",
+      "indice": 2,
+      "tipo": "leitura",
+      "diario": false,
+      "numVinculos": 0
+    },
+    {
+      "id": "c3edf9f514fbb0c75aaf0c357",
+      "categoria": "Clássicos",
+      "equipe": "",
+      "categoriaId": "c87b57dec07f5592bd1e52446",
+      "descricao": "Um livro narrado em primeira pessoa",
+      "indice": 3,
+      "tipo": "leitura",
+      "diario": false,
+      "numVinculos": 0
+    },
+    {
+      "id": "c53e28a150a77f1787bee279a",
+      "categoria": "Clássicos",
+      "equipe": "",
+      "categoriaId": "c87b57dec07f5592bd1e52446",
+      "descricao": "Um livro que se passa no Rio de Janeiro",
+      "indice": 4,
+      "tipo": "leitura",
+      "diario": false,
+      "numVinculos": 0
+    },
+    {
+      "id": "c4fc0f959b31310d7e214f19d",
+      "categoria": "Desafio extra",
+      "equipe": "",
+      "categoriaId": "cd0f80b462c4c5c06aa837f3f",
+      "descricao": "Reler um livro da escola",
+      "indice": 5,
+      "tipo": "leitura",
+      "diario": false,
+      "numVinculos": 0
+    },
+    {
+      "id": "c1bc39d7703e26dd29adec8c4",
+      "categoria": "Desafio extra",
+      "equipe": "",
+      "categoriaId": "cd0f80b462c4c5c06aa837f3f",
+      "descricao": "Um livro que você ganhou",
+      "indice": 6,
+      "tipo": "leitura",
+      "diario": false,
+      "numVinculos": 0
+    }
+  ],
+  "categorias": [
+    {
+      "id": "c87b57dec07f5592bd1e52446",
+      "nome": "Clássicos",
+      "equipe": "",
+      "equipeId": "",
+      "indice": 1,
+      "diario": false
+    },
+    {
+      "id": "cd0f80b462c4c5c06aa837f3f",
+      "nome": "Desafio extra",
+      "equipe": "",
+      "equipeId": "",
+      "indice": 2,
+      "diario": false
+    }
+  ],
+  "equipes": [],
+  "responsavel": {
+    "nomePublico": "Nina Valente",
+    "imagem": "",
+    "link": "",
+    "pronome": "",
+    "assinante": false,
+    "handle": "ninavalente",
+    "perfilId": "c7306c54847fc8f2fa719e0e1",
+    "banner": ""
+  }
+}

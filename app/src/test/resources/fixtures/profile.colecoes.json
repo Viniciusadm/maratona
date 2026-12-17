@@ -1,0 +1,13 @@
+[
+  {
+    "id": "c9d5c13efb5c6a45bba854522",
+    "nome": "Literatura brasileira",
+    "descricao": "Do romantismo ao pré-modernismo",
+    "visibilidade": "publico",
+    "fixado": false,
+    "indice": 1,
+    "totalEstantes": 2,
+    "totalLivros": 22,
+    "corBorda": "rgba(84,57,136,1)"
+  }
+]

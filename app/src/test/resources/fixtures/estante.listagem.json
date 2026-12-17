@@ -1,0 +1,47 @@
+[
+  {
+    "nome": "Clássicos brasileiros",
+    "indice": 1,
+    "fixado": false,
+    "descricao": "",
+    "corBorda": "rgba(84,57,136,1)",
+    "visibilidade": "publico",
+    "maratonaId": null,
+    "updatedAt": "2026-12-16T15:10:00.000Z",
+    "self": true,
+    "totalLidos": 3,
+    "totalLivros": 8,
+    "ordenacao": "preservar",
+    "id": "c19ca921cc8d0daa313a84957"
+  },
+  {
+    "nome": "Para ler em 2027",
+    "indice": 2,
+    "fixado": false,
+    "descricao": "",
+    "corBorda": "rgba(38,120,110,1)",
+    "visibilidade": "publico",
+    "maratonaId": null,
+    "updatedAt": "2026-12-16T15:10:00.000Z",
+    "self": true,
+    "totalLidos": 0,
+    "totalLivros": 14,
+    "ordenacao": "preservar",
+    "id": "ca56b5ba275d5717f17661179"
+  },
+  {
+    "nome": "Favoritos da vida",
+    "indice": 3,
+    "fixado": false,
+    "descricao": "",
+    "corBorda": "rgba(176,72,104,1)",
+    "visibilidade": "publico",
+    "maratonaId": null,
+    "updatedAt": "2026-12-16T15:10:00.000Z",
+    "self": true,
+    "totalLidos": 21,
+    "totalLivros": 21,
+    "ordenacao": "preservar",
+    "id": "c24fd2995b36fef73833e6071"
+  }
+]

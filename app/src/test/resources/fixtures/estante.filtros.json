@@ -1,0 +1,36 @@
+{
+  "classificacoes": [
+    {
+      "id": "c60865716db30a3fbe6a52e7f",
+      "codigo": "FC",
+      "titulo": "Clássicos",
+      "quantidade": 8
+    }
+  ],
+  "formatos": [
+    {
+      "nome": "fisico",
+      "quantidade": 8,
+      "label": "Físico"
+    }
+  ],
+  "idiomas": [
+    {
+      "nome": "Português",
+      "quantidade": 1
+    }
+  ],
+  "paises": [
+    {
+      "nome": "BR",
+      "quantidade": 1
+    }
+  ],
+  "idiomasOriginal": [
+    {
+      "nome": "Português",
+      "quantidade": 8
+    }
+  ],
+  "paisesOriginal": []
+}

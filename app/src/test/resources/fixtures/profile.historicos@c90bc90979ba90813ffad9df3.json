@@ -1,0 +1,76 @@
+{
+  "count": 1,
+  "hasPrevious": false,
+  "hasNext": false,
+  "results": [
+    {
+      "self": false,
+      "comentario": "Já desconfio de tudo o que o Bentinho conta.",
+      "emocoesId": [
+        36
+      ],
+      "registradoAt": "2026-12-15T19:00:00.000Z",
+      "lidas": 46,
+      "numPaginas": 256,
+      "tempoDuracao": 0,
+      "modoLeitura": 0,
+      "tipo": "atualizacao",
+      "completo": false,
+      "id": "cfe8e7cb5ae7d8599b4c73a24",
+      "visibilidade": "publico",
+      "edicaoId": "c85d06a6c15489ba385bbdb7d",
+      "avaliacao": null,
+      "gifId": "",
+      "userDesafio": {
+        "id": "c90bc90979ba90813ffad9df3",
+        "completo": false,
+        "lidas": 46,
+        "numPaginas": 256,
+        "tempoDuracao": 0,
+        "modoLeitura": 0,
+        "indice": 0,
+        "avaliacaoTipo": null,
+        "avaliacaoComentario": "",
+        "avaliadoAt": null,
+        "updatedAt": "2026-12-16T15:10:00.000Z",
+        "historicoAt": "2026-12-16T15:10:00.000Z",
+        "userEquipeId": "ca0240040efe57e4c8746f317",
+        "userEstanteId": null,
+        "desafioId": "c03482cd7b2dd8325f331e223",
+        "edicaoId": "c85d06a6c15489ba385bbdb7d",
+        "desafio": {
+          "id": "c03482cd7b2dd8325f331e223",
+          "categoria": "",
+          "tipo": "leitura",
+          "descricao": "",
+          "maratonaId": "ce73f8190db4356dc3606bd0d"
+        },
+        "edicao": {
+          "id": "c85d06a6c15489ba385bbdb7d",
+          "autor": "Machado de Assis",
+          "serie": "",
+          "destaque": "",
+          "formato": "fisico",
+          "idioma": "Português",
+          "pais": "BR",
+          "volume": null,
+          "numeroPaginas": 256,
+          "tempoDuracao": null,
+          "asin": null,
+          "isbn10": null,
+          "isbn13": null,
+          "publicadoAt": "2020-01-01T00:00:00.000Z",
+          "classificacaoId": "c60865716db30a3fbe6a52e7f",
+          "capa": "https://edicoes.s3.sa-east-1.amazonaws.com/c85d06a6c15489ba385bbdb7d/capa.png",
+          "titulo": "Dom Casmurro",
+          "originalId": "c7f583d1cfc04f917fd1eca04"
+        },
+        "visibilidade": "publico",
+        "self": false
+      },
+      "userDesafioId": "c90bc90979ba90813ffad9df3",
+      "atividadeId": null,
+      "pronome": ""
+    }
+  ]
+}

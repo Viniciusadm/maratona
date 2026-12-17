@@ -1,0 +1,51 @@
+{
+  "count": 2,
+  "hasPrevious": false,
+  "hasNext": false,
+  "results": [
+    {
+      "logoUrl": "https://maratona.s3.sa-east-1.amazonaws.com/uploads/demo/logo.png",
+      "identificador": "verao-dos-classicos",
+      "diaInicio": "2026-12-01T00:00:00.000Z",
+      "diaFim": "2026-12-31T00:00:00.000Z",
+      "titulo": "Verão dos Clássicos",
+      "possuiSenha": false,
+      "situacao": "ativa",
+      "descricao": "Seis desafios para atravessar dezembro com a literatura brasileira.",
+      "responsavel": {
+        "nomePublico": "Nina Valente",
+        "imagem": "",
+        "link": "",
+        "pronome": "",
+        "assinante": false,
+        "handle": "ninavalente",
+        "perfilId": "c7306c54847fc8f2fa719e0e1",
+        "banner": ""
+      },
+      "numDesafios": 6,
+      "participando": false
+    },
+    {
+      "logoUrl": "https://maratona.s3.sa-east-1.amazonaws.com/uploads/demo/logo.png",
+      "identificador": "doze-contos",
+      "diaInicio": "2026-12-01T00:00:00.000Z",
+      "diaFim": "2026-12-31T00:00:00.000Z",
+      "titulo": "Doze Contos, Doze Dias",
+      "possuiSenha": false,
+      "situacao": "ativa",
+      "descricao": "Seis desafios para atravessar dezembro com a literatura brasileira.",
+      "responsavel": {
+        "nomePublico": "Caio Prado",
+        "imagem": "",
+        "link": "",
+        "pronome": "",
+        "assinante": false,
+        "handle": "caioprado",
+        "perfilId": "c10b3d68f95fafd0c8bdde2d3",
+        "banner": ""
+      },
+      "numDesafios": 12,
+      "participando": false
+    }
+  ]
+}
