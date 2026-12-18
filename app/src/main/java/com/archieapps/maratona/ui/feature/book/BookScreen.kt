@@ -176,7 +176,7 @@ class BookViewModel(
         val item = reading.reading(readingId)
         val editionId = item.edicaoId ?: item.edicao?.id
         val synopsis = async { editionId?.let { runCatching { reading.synopsis(it) }.getOrNull() } }
-        val history = async { runCatching { reading.history(profileId, readingId = readingId).results }.getOrDefault(emptyList()) }
+        val history = async { runCatching { reading.fullReadingHistory(readingId) }.getOrDefault(emptyList()) }
         val memberships = async { editionId?.let { runCatching { reading.shelvesContaining(it) }.getOrNull() }.orEmpty() }
         val myShelves = async { runCatching { shelves.shelves(profileId) }.getOrDefault(emptyList()) }
         val me = async { runCatching { reading.me() }.getOrNull() }

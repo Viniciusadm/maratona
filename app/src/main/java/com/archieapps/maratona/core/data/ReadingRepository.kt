@@ -66,6 +66,17 @@ class ReadingRepository(private val client: TrpcClient, private val changes: Dat
             Page.serializer(HistoryEntry.serializer()),
         )
 
+    suspend fun fullReadingHistory(readingId: String): List<HistoryEntry> {
+        val entries = mutableListOf<HistoryEntry>()
+        var page = 0
+        do {
+            val result = readingHistory(readingId, page)
+            entries += result.results
+            page++
+        } while (result.hasNext && result.results.isNotEmpty() && page < 20)
+        return entries
+    }
+
     suspend fun historySummary(readingId: String): HistorySummary =
         client.query("profile.historicosResumo", input("desafioId" to readingId), HistorySummary.serializer())
 
