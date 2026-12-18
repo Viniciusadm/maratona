@@ -104,7 +104,7 @@ fun ProgressSheet(
     }
     var comment by remember { mutableStateOf(editing?.comentario.orEmpty()) }
     var emotions by remember { mutableStateOf(editing?.emocoesId.orEmpty()) }
-    var visibility by remember { mutableIntStateOf(Visibility.entries.indexOf(Visibility.of(editing?.visibilidade ?: reading.visibilidade))) }
+    var visibility by remember { mutableIntStateOf(Visibility.entries.indexOf(editing?.let { Visibility.of(it.visibilidade) } ?: Visibility.Public)) }
     var day by remember { mutableStateOf((DateText.parse(editing?.registradoAt) ?: LocalDate.now()).toString()) }
     val initialTime = remember { localTimeOf(editing?.registradoAt) ?: LocalTime.now().withSecond(0).withNano(0) }
     var time by remember { mutableStateOf(initialTime) }
@@ -307,7 +307,7 @@ fun RatingSheet(
     var rating by remember { mutableStateOf(Ratings.of(editing?.avaliacao ?: reading.avaliacaoTipo)) }
     var comment by remember { mutableStateOf(if (editing != null) editing.comentario.orEmpty() else reading.avaliacaoComentario.orEmpty()) }
     var emotions by remember { mutableStateOf(editing?.emocoesId.orEmpty()) }
-    var visibility by remember { mutableIntStateOf(Visibility.entries.indexOf(Visibility.of(editing?.visibilidade ?: reading.visibilidade))) }
+    var visibility by remember { mutableIntStateOf(Visibility.entries.indexOf(editing?.let { Visibility.of(it.visibilidade) } ?: Visibility.Public)) }
     var day by remember { mutableStateOf((DateText.parse(editing?.registradoAt) ?: LocalDate.now()).toString()) }
     val initialTime = remember { localTimeOf(editing?.registradoAt) ?: LocalTime.now().withSecond(0).withNano(0) }
     var time by remember { mutableStateOf(initialTime) }
