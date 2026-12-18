@@ -1,5 +1,8 @@
 package com.archieapps.maratona.ui.feature.shelves
 
+import com.archieapps.maratona.core.model.Reading
+import kotlinx.coroutines.flow.StateFlow
+import androidx.lifecycle.viewModelScope
 import com.archieapps.maratona.ui.component.SkeletonLabel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -133,6 +136,8 @@ data class CollectionData(val collection: Collection?, val shelves: List<Shelf>,
 class CollectionViewModel(private val collectionId: String, private val repository: ShelfRepository) : LoadViewModel<CollectionData>() {
     var removed by mutableStateOf(false)
         private set
+    private val loader = ShelfPreviewLoader(repository, viewModelScope)
+    val previews: StateFlow<Map<String, List<Reading>>> = loader.previews
 
     init {
         load()
@@ -146,6 +151,7 @@ class CollectionViewModel(private val collectionId: String, private val reposito
         val shelfList = shelves.await().ifEmpty {
             linked.filter { it.contem }.map { Shelf(id = it.id, nome = it.nome) }
         }
+        loader.load(shelfList)
         CollectionData(collection.await(), shelfList, linked)
     }
 
@@ -158,6 +164,7 @@ class CollectionViewModel(private val collectionId: String, private val reposito
 fun CollectionScreen(collectionId: String, onBack: () -> Unit, onOpenShelf: (String) -> Unit, modifier: Modifier = Modifier) {
     val viewModel = maratonaViewModel(key = "collection-$collectionId") { CollectionViewModel(collectionId, it.shelves) }
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val previews by viewModel.previews.collectAsStateWithLifecycle()
     var menu by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf(false) }
     var linking by remember { mutableStateOf(false) }
@@ -197,7 +204,7 @@ fun CollectionScreen(collectionId: String, onBack: () -> Unit, onOpenShelf: (Str
                     )
                 } else {
                     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = Dimens.space32)) {
-                        items(data.shelves, key = { it.id }) { shelf -> ShelfCard(shelf = shelf, onClick = { onOpenShelf(shelf.id) }) }
+                        items(data.shelves, key = { it.id }) { shelf -> ShelfCard(shelf = shelf, preview = previews[shelf.id], onClick = { onOpenShelf(shelf.id) }) }
                     }
                 }
             }

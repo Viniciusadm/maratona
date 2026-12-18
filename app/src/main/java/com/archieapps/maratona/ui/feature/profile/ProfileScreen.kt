@@ -1,5 +1,9 @@
 package com.archieapps.maratona.ui.feature.profile
 
+import com.archieapps.maratona.ui.feature.shelves.ShelfPreviewLoader
+import com.archieapps.maratona.core.model.Reading
+import kotlinx.coroutines.flow.StateFlow
+import androidx.lifecycle.viewModelScope
 import com.archieapps.maratona.ui.component.MetricTileSkeleton
 import com.archieapps.maratona.ui.component.BookRowSkeleton
 import com.archieapps.maratona.ui.component.SkeletonButton
@@ -86,6 +90,9 @@ class ProfileViewModel(
     private val social: SocialRepository,
     private val auth: AuthRepository,
 ) : LoadViewModel<ProfileData>() {
+    private val loader = ShelfPreviewLoader(shelves, viewModelScope)
+    val previews: StateFlow<Map<String, List<Reading>>> = loader.previews
+
     init {
         load()
     }
@@ -98,11 +105,13 @@ class ProfileViewModel(
         val stats = async { runCatching { profiles.stats(id) }.getOrNull() }
         val follow = async { if (self) null else runCatching { social.followStatus(id) }.getOrNull() }
         val shelfList = async { runCatching { shelves.shelves(id) }.getOrDefault(emptyList()) }
+        val shelfData = shelfList.await().filter { it.maratonaId == null }.sortedWith(compareByDescending<Shelf> { it.fixado }.thenBy { it.indice ?: 0 })
+        loader.load(shelfData)
         ProfileData(
             profile = profile.await(),
             stats = stats.await(),
             follow = follow.await(),
-            shelves = shelfList.await().filter { it.maratonaId == null }.sortedWith(compareByDescending<Shelf> { it.fixado }.thenBy { it.indice ?: 0 }),
+            shelves = shelfData,
             self = self,
         )
     }
@@ -135,6 +144,7 @@ fun ProfileScreen(
         ProfileViewModel(profileId, it.profiles, it.shelves, it.social, it.auth)
     }
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val previews by viewModel.previews.collectAsStateWithLifecycle()
     val palette = LocalMaratonaPalette.current
 
     Column(modifier.fillMaxSize()) {
@@ -260,7 +270,7 @@ fun ProfileScreen(
                     }
                     if (info.shelves.isNotEmpty()) {
                         item { SectionHeader("Estantes", trailing = info.shelves.size.toString()) }
-                        items(info.shelves, key = { it.id }) { shelf -> ShelfCard(shelf = shelf, onClick = { onOpenShelf(shelf.id) }) }
+                        items(info.shelves, key = { it.id }) { shelf -> ShelfCard(shelf = shelf, preview = previews[shelf.id], onClick = { onOpenShelf(shelf.id) }) }
                     }
                 }
             }

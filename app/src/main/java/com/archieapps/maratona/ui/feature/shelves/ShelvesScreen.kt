@@ -7,8 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.archieapps.maratona.core.data.ShelfFilter
 import com.archieapps.maratona.core.model.Reading
 import com.archieapps.maratona.ui.component.CoverImage
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -79,22 +78,13 @@ class ShelvesViewModel(private val shelves: ShelfRepository, private val auth: A
         load()
     }
 
-    private val _previews = MutableStateFlow<Map<String, List<Reading>>>(emptyMap())
-    val previews: StateFlow<Map<String, List<Reading>>> = _previews.asStateFlow()
+    private val loader = ShelfPreviewLoader(shelves, viewModelScope)
+    val previews: StateFlow<Map<String, List<Reading>>> = loader.previews
 
     override suspend fun fetch(): List<Shelf> {
         val list = shelves.shelves(auth.profileId()).sortedWith(compareByDescending<Shelf> { it.fixado }.thenBy { it.indice ?: Int.MAX_VALUE })
-        viewModelScope.launch { loadPreviews(list) }
+        loader.load(list)
         return list
-    }
-
-    private suspend fun loadPreviews(list: List<Shelf>) {
-        list.filter { it.totalLivros > 0 }.map { shelf ->
-            viewModelScope.async {
-                val books = runCatching { shelves.books(shelf.id, ShelfFilter.All, page = 0, limit = PREVIEW_SLOTS).results }.getOrNull()
-                if (books != null) _previews.update { it + (shelf.id to books) }
-            }
-        }.awaitAll()
     }
 
     fun save(input: ShelfInput, onDone: () -> Unit) = act("Estante criada", onDone) { shelves.save(input) }
@@ -229,6 +219,20 @@ fun ShelvesSkeleton() {
 }
 
 const val PREVIEW_SLOTS = 6
+
+class ShelfPreviewLoader(private val shelves: ShelfRepository, private val scope: CoroutineScope) {
+    private val _previews = MutableStateFlow<Map<String, List<Reading>>>(emptyMap())
+    val previews: StateFlow<Map<String, List<Reading>>> = _previews.asStateFlow()
+
+    fun load(list: List<Shelf>) {
+        list.filter { it.totalLivros > 0 }.forEach { shelf ->
+            scope.launch {
+                val books = runCatching { shelves.books(shelf.id, ShelfFilter.All, page = 0, limit = PREVIEW_SLOTS).results }.getOrNull()
+                if (books != null) _previews.update { it + (shelf.id to books) }
+            }
+        }
+    }
+}
 
 @Composable
 fun CoverStrip(total: Int, books: List<Reading>?, modifier: Modifier = Modifier) {
