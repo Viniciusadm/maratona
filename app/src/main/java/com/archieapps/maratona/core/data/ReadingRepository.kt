@@ -31,6 +31,29 @@ data class ProgressInput(
     val historyId: String? = null,
 )
 
+data class HistoryFilter(
+    val kind: String = "",
+    val progressMin: Int = 0,
+    val progressMax: Int = 100,
+    val after: String = "",
+    val before: String = "",
+    val ratings: List<Int> = emptyList(),
+    val emotions: List<Int> = emptyList(),
+    val book: String = "",
+    val comment: String = "",
+    val withGifs: Boolean = false,
+    val visibility: String? = null,
+) {
+    val hasProgress: Boolean
+        get() = progressMin > 0 || progressMax < 100
+
+    val advancedCount: Int
+        get() = listOf(hasProgress, after.isNotBlank(), before.isNotBlank(), ratings.isNotEmpty(), emotions.isNotEmpty(), comment.isNotBlank(), withGifs, visibility != null).count { it }
+
+    val isDefault: Boolean
+        get() = this == HistoryFilter()
+}
+
 data class RatingInput(
     val readingId: String,
     val rating: Int,
@@ -56,6 +79,28 @@ class ReadingRepository(private val client: TrpcClient, private val changes: Dat
         client.query(
             "profile.historicos",
             input("perfilId" to profileId, "page" to page, "desafioId" to readingId, "tipo" to kind),
+            Page.serializer(HistoryEntry.serializer()),
+        )
+
+    suspend fun filteredHistory(profileId: String, filter: HistoryFilter, newestFirst: Boolean, page: Int, limit: Int = 20): Page<HistoryEntry> =
+        client.query(
+            "profile.historicos",
+            input(
+                "perfilId" to profileId,
+                "page" to page,
+                "limit" to limit,
+                "ordem" to if (newestFirst) "desc" else "asc",
+                "tipo" to filter.kind,
+                "progresso" to listOf(filter.progressMin, filter.progressMax).takeIf { filter.hasProgress },
+                "progressoDepois" to filter.after.takeIf { it.isNotBlank() },
+                "progressoAntes" to filter.before.takeIf { it.isNotBlank() },
+                "avaliacoes" to filter.ratings.takeIf { it.isNotEmpty() },
+                "emocoes" to filter.emotions.takeIf { it.isNotEmpty() },
+                "livroPesquisa" to filter.book.trim().takeIf { it.isNotEmpty() },
+                "pesquisa" to filter.comment.trim().takeIf { it.isNotEmpty() },
+                "contemGifs" to true.takeIf { filter.withGifs },
+                "visibilidade" to filter.visibility,
+            ),
             Page.serializer(HistoryEntry.serializer()),
         )
 

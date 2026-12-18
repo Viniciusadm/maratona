@@ -58,6 +58,12 @@ abstract class LoadViewModel<T> : ViewModel(), RefreshesOnDataChange {
         if (job?.isActive != true) load(refreshing = false)
     }
 
+    protected fun reload() {
+        job?.cancel()
+        _state.update { it.copy(data = null) }
+        load()
+    }
+
     protected fun updateData(transform: (T) -> T) {
         _state.update { state -> state.data?.let { state.copy(data = transform(it)) } ?: state }
     }

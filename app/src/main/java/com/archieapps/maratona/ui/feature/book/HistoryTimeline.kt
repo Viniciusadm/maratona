@@ -48,6 +48,7 @@ import com.archieapps.maratona.core.model.Emotions
 import com.archieapps.maratona.core.model.HistoryEntry
 import com.archieapps.maratona.core.model.Ratings
 import com.archieapps.maratona.ui.design.Dimens
+import com.archieapps.maratona.ui.component.CoverThumb
 import com.archieapps.maratona.ui.design.Ember
 import com.archieapps.maratona.ui.design.Lilac
 import com.archieapps.maratona.ui.design.LocalMaratonaPalette
@@ -77,6 +78,7 @@ fun HistoryRow(
     delta: String? = null,
     inset: Dp = Dimens.screenPadding,
     onEdit: (() -> Unit)? = null,
+    coverUrl: String? = null,
 ) {
     val palette = LocalMaratonaPalette.current
     val rating = Ratings.of(entry.avaliacao).takeIf { entry.tipo == "avaliacao" }
@@ -113,6 +115,9 @@ fun HistoryRow(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                if (title != null && coverUrl != null) {
+                    CoverThumb(coverUrl = coverUrl, title = title, width = 34.dp, modifier = Modifier.padding(end = Dimens.space12))
+                }
                 Column(modifier = Modifier.weight(1f)) {
                     if (title != null) {
                         Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
