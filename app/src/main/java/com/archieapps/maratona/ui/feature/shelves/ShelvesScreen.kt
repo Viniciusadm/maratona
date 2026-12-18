@@ -1,6 +1,19 @@
 package com.archieapps.maratona.ui.feature.shelves
 
 import com.archieapps.maratona.ui.component.SkeletonLabel
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.RowScope
+import androidx.lifecycle.viewModelScope
+import com.archieapps.maratona.core.data.ShelfFilter
+import com.archieapps.maratona.core.model.Reading
+import com.archieapps.maratona.ui.component.CoverImage
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import com.archieapps.maratona.ui.component.shimmer
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.text.font.FontWeight
@@ -66,8 +79,23 @@ class ShelvesViewModel(private val shelves: ShelfRepository, private val auth: A
         load()
     }
 
-    override suspend fun fetch(): List<Shelf> =
-        shelves.shelves(auth.profileId()).sortedWith(compareByDescending<Shelf> { it.fixado }.thenBy { it.indice ?: Int.MAX_VALUE })
+    private val _previews = MutableStateFlow<Map<String, List<Reading>>>(emptyMap())
+    val previews: StateFlow<Map<String, List<Reading>>> = _previews.asStateFlow()
+
+    override suspend fun fetch(): List<Shelf> {
+        val list = shelves.shelves(auth.profileId()).sortedWith(compareByDescending<Shelf> { it.fixado }.thenBy { it.indice ?: Int.MAX_VALUE })
+        viewModelScope.launch { loadPreviews(list) }
+        return list
+    }
+
+    private suspend fun loadPreviews(list: List<Shelf>) {
+        list.filter { it.totalLivros > 0 }.map { shelf ->
+            viewModelScope.async {
+                val books = runCatching { shelves.books(shelf.id, ShelfFilter.All, page = 0, limit = PREVIEW_SLOTS).results }.getOrNull()
+                if (books != null) _previews.update { it + (shelf.id to books) }
+            }
+        }.awaitAll()
+    }
 
     fun save(input: ShelfInput, onDone: () -> Unit) = act("Estante criada", onDone) { shelves.save(input) }
 }
@@ -81,6 +109,7 @@ fun ShelvesScreen(
 ) {
     val viewModel = maratonaViewModel { ShelvesViewModel(it.shelves, it.auth) }
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val previews by viewModel.previews.collectAsStateWithLifecycle()
     var creating by remember { mutableStateOf(false) }
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -116,7 +145,7 @@ fun ShelvesScreen(
                     }
                 }
                 items(state.data.orEmpty(), key = { it.id }) { shelf ->
-                    ShelfCard(shelf = shelf, onClick = { onOpenShelf(shelf.id) })
+                    ShelfCard(shelf = shelf, preview = previews[shelf.id], onClick = { onOpenShelf(shelf.id) })
                 }
             }
         }
@@ -142,7 +171,7 @@ fun ShelvesScreen(
 }
 
 @Composable
-fun ShelfCard(shelf: Shelf, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun ShelfCard(shelf: Shelf, onClick: () -> Unit, modifier: Modifier = Modifier, preview: List<Reading>? = null) {
     val palette = LocalMaratonaPalette.current
     val color = cssColor(shelf.corBorda)
     ShelfFrame(
@@ -168,6 +197,7 @@ fun ShelfCard(shelf: Shelf, onClick: () -> Unit, modifier: Modifier = Modifier) 
             CountPill(if (shelf.totalLivros == 1) "1 livro" else "${shelf.totalLivros} livros")
         }
         if (shelf.totalLivros > 0) {
+            CoverStrip(total = shelf.totalLivros, books = preview, modifier = Modifier.padding(top = Dimens.space12))
             ProgressTrack(
                 fraction = shelf.totalLidos / shelf.totalLivros.toFloat(),
                 accent = color,
@@ -191,8 +221,56 @@ fun ShelvesSkeleton() {
                     CountPill("0 lidos", Modifier.shimmer(corner = 10.dp))
                     CountPill("10 livros", Modifier.shimmer(corner = 10.dp))
                 }
+                CoverStrip(total = PREVIEW_SLOTS, books = null, modifier = Modifier.padding(top = Dimens.space12))
                 Box(Modifier.fillMaxWidth().padding(top = Dimens.space12).height(Dimens.trackHeight).shimmer(2.dp))
             }
         }
     }
+}
+
+const val PREVIEW_SLOTS = 6
+
+@Composable
+fun CoverStrip(total: Int, books: List<Reading>?, modifier: Modifier = Modifier) {
+    val palette = LocalMaratonaPalette.current
+    val overflow = total > PREVIEW_SLOTS
+    val covers = if (overflow) PREVIEW_SLOTS - 1 else minOf(total, PREVIEW_SLOTS)
+    val shape = RoundedCornerShape(6.dp)
+    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Dimens.space8)) {
+        repeat(covers) { index ->
+            val book = books?.getOrNull(index)
+            when {
+                books == null -> CoverSlot { Box(Modifier.fillMaxSize().shimmer(6.dp)) }
+                book != null -> CoverSlot {
+                    CoverImage(coverUrl = book.edicao?.cover, title = book.title, modifier = Modifier.fillMaxSize(), shape = shape)
+                }
+                else -> CoverSlot { EmptySlot() }
+            }
+        }
+        if (overflow) {
+            CoverSlot {
+                Box(
+                    modifier = Modifier.fillMaxSize().clip(shape).background(palette.accentWash),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        "+${total - covers}",
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                        color = palette.accentInk,
+                    )
+                }
+            }
+        }
+        repeat(PREVIEW_SLOTS - covers - if (overflow) 1 else 0) { CoverSlot { EmptySlot() } }
+    }
+}
+
+@Composable
+private fun RowScope.CoverSlot(content: @Composable () -> Unit) {
+    Box(Modifier.weight(1f).aspectRatio(2f / 3f)) { content() }
+}
+
+@Composable
+private fun EmptySlot() {
+    Box(Modifier.fillMaxSize().clip(RoundedCornerShape(6.dp)).background(LocalMaratonaPalette.current.hairline.copy(alpha = 0.35f)))
 }
